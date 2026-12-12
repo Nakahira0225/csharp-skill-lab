@@ -2,7 +2,7 @@
 
 - 段階1 アーキテクチャの土台（第1週 / 2026-12-12）
 - 所要時間の目安：**30〜45分**（読むだけなら20分）
-- コード：[step-01 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/step-01/project)（初回なので前ステップとの差分はありません）
+- コード：[Step 01 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/08d165eeb42f071278a45148787b217ee995cc9c/project)（初回なので前ステップとの差分はありません）
 - 関連する読み物：[001 レイヤードからクリーン/オニオン/ヘキサゴナルへ](../../readings/001-architecture-dependency-direction.md)
 
 ## この回で分かること
