@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- アプリケーション層（ユースケース層）：ドメインだけに依存する。中身は段階1の後半で作る。 -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeetingRooms.Domain\MeetingRooms.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ドメイン層：業務ルールの中心。他のどのプロジェクトにも依存しない。 -->
+
+</Project>

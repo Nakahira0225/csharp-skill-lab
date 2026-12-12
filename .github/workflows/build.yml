@@ -1,0 +1,33 @@
+# 最低限の CI：push / PR のたびに Windows 上でビルドとテストを行う。
+# 詳しい解説は段階4（第33週ごろ）で行う。
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: project
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore MeetingRooms.slnx
+
+      - name: Build
+        run: dotnet build MeetingRooms.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test MeetingRooms.slnx --configuration Release --no-build --verbosity normal

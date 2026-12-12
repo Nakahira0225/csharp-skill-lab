@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MeetingRooms.Application/MeetingRooms.Application.csproj" />
+    <Project Path="src/MeetingRooms.ConsoleApp/MeetingRooms.ConsoleApp.csproj" />
+    <Project Path="src/MeetingRooms.Domain/MeetingRooms.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeetingRooms.Domain.Tests/MeetingRooms.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 画面（Console）：動作確認用。業務ロジックは持たず、内側の層を呼ぶだけ。 -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeetingRooms.Application\MeetingRooms.Application.csproj" />
+    <ProjectReference Include="..\MeetingRooms.Domain\MeetingRooms.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
