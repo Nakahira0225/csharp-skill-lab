@@ -2,7 +2,7 @@
 
 - 段階1 アーキテクチャの土台（第2週 / 2026-12-19）
 - 所要時間の目安：**30〜45分**（読むだけなら20分）
-- コード：[Step 02 時点のソースコード](STEP02_TREE) ／ [Step 01 との差分](STEP02_COMPARE)
+- コード：[Step 02 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/0510695550f188afbd99f3a0d9d86572642e9a2b/project) ／ [Step 01 との差分](https://github.com/Nakahira0225/csharp-skill-lab/compare/08d165eeb42f...0510695550f1)
 - 関連する読み物：[002 record と値の等価性を使いこなす](../../readings/002-modern-csharp-record-equality.md)
 
 ## この回で分かること
