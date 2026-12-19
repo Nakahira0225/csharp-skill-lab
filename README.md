@@ -52,12 +52,14 @@ dotnet run --project src/MeetingRooms.ConsoleApp
 | # | 分類 | タイトル | 目安 |
 |---|---|---|---|
 | 001 | アーキテクチャ | [レイヤードからクリーン/オニオン/ヘキサゴナルへ](readings/001-architecture-dependency-direction.md) | 25〜35分 |
+| 002 | モダンC# | [record と値の等価性を使いこなす](readings/002-modern-csharp-record-equality.md) | 25〜35分 |
 
 ### 成長型ステップ
 
 | # | 段階 | タイトル | 目安 |
 |---|---|---|---|
 | 01 | 1 アーキテクチャの土台 | [ソリューションの骨組みと TimeSlot 値オブジェクト](project/steps/step01.md) | 30〜45分 |
+| 02 | 1 アーキテクチャの土台 | [予約ルール：2時間まで・営業時間内](project/steps/step02.md) | 30〜45分 |
 
 ## 技術スタック
 

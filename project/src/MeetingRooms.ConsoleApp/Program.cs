@@ -1,27 +1,42 @@
 ﻿using MeetingRooms.Domain;
 
-// Step 01 の動作確認：TimeSlot の重なり判定を試す。
-// （画面は「内側の層を呼ぶだけ」。判定ロジックは Domain にある）
+// Step 02 の動作確認：予約ルール（2時間まで・営業時間内）を試す。
+// （画面は「内側の層を呼ぶだけ」。ルールそのものは Domain の ReservationPolicy にある）
+
+// "Asia/Tokyo" が見つからない環境（タイムゾーン情報が入っていない Linux など）では、UTC+9 の時計を自作する。
+var tokyo = TimeZoneInfo.TryFindSystemTimeZoneById("Asia/Tokyo", out var found)
+    ? found
+    : TimeZoneInfo.CreateCustomTimeZone("JST", TimeSpan.FromHours(9), "日本標準時", "日本標準時");
+
+var policy = new ReservationPolicy(
+    maxDuration: TimeSpan.FromHours(2),
+    businessHours: new BusinessHours(new TimeOnly(9, 0), new TimeOnly(18, 0), tokyo));
 
 var jst = TimeSpan.FromHours(9);
-DateTimeOffset At(int hour, int minute = 0) => new(2026, 12, 14, hour, minute, 0, jst);
+DateTimeOffset At(int hour, int minute = 0, int day = 14) => new(2026, 12, day, hour, minute, 0, jst);
 
-var morning = new TimeSlot(At(10), At(11));
-var lunch = new TimeSlot(At(10, 30), At(12));
-var afternoon = new TimeSlot(At(11), At(12));
+Console.WriteLine("=== 会議室予約 Step 02：予約ルール ===");
+Console.WriteLine($"上限 {policy.MaxDuration.TotalHours}時間 / 営業時間 {policy.BusinessHours}");
+Console.WriteLine();
 
-Console.WriteLine("=== 会議室予約 Step 01：TimeSlot ===");
-Show(morning, lunch);
-Show(morning, afternoon);
+Show(new TimeSlot(At(10), At(12)));            // OK（2時間ちょうど）
+Show(new TimeSlot(At(10), At(12, 30)));        // 長すぎる
+Show(new TimeSlot(At(17), At(18, 30)));        // 営業時間外
+Show(new TimeSlot(At(16), At(19)));            // 両方に違反
+Show(new TimeSlot(At(23), At(1, day: 15)));    // 日をまたぐ
 
-try
+void Show(TimeSlot slot)
 {
-    _ = new TimeSlot(At(15), At(14));
-}
-catch (ArgumentException ex)
-{
-    Console.WriteLine($"不正な時間帯は作れない: {ex.Message}");
-}
+    var violations = policy.Check(slot);
+    if (violations.Count == 0)
+    {
+        Console.WriteLine($"{slot} → 予約できます");
+        return;
+    }
 
-static void Show(TimeSlot a, TimeSlot b) =>
-    Console.WriteLine($"{a} と {b} は重なる？ → {(a.Overlaps(b) ? "はい" : "いいえ")}");
+    Console.WriteLine($"{slot} → 予約できません");
+    foreach (var v in violations)
+    {
+        Console.WriteLine($"    - {v.Message}");
+    }
+}
