@@ -44,6 +44,15 @@ public class ReservationPolicyTests
         Assert.Equal(expected, violation);
     }
 
+    [Fact]
+    public void 二時間を1tickでも超えると利用時間超過()
+    {
+        // TimeSpan の最小単位は tick（100ナノ秒）。分に丸めて比べるような実装ミスはここで見つかる（読み物003の6章）
+        var slot = Slot(At(10), At(12).AddTicks(1));
+
+        Assert.IsType<DurationTooLong>(Assert.Single(Policy.Check(slot)));
+    }
+
     // ---- 営業時間 ----
 
     [Theory]

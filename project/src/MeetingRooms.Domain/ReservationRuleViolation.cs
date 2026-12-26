@@ -26,3 +26,15 @@ public sealed record OutsideBusinessHours(BusinessHours Hours) : ReservationRule
     public override string Message =>
         $"営業時間（{Hours.Open:HH:mm}〜{Hours.Close:HH:mm}）の範囲で指定してください。";
 }
+
+/// <summary>件名が空（または空白だけ）。</summary>
+public sealed record TitleRequired : ReservationRuleViolation
+{
+    public override string Message => "件名を入力してください。";
+}
+
+/// <summary>件名が長すぎる。</summary>
+public sealed record TitleTooLong(int Length, int Limit) : ReservationRuleViolation
+{
+    public override string Message => $"件名は{Limit}文字までです（指定：{Length}文字）。";
+}
