@@ -2,7 +2,7 @@
 
 - 段階1 アーキテクチャの土台（第3週 / 2026-12-26）
 - 所要時間の目安：**30〜45分**（読むだけなら20分）
-- コード：[Step 03 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/STEP03SHA_FULL/project) ／ [Step 02 との差分](https://github.com/Nakahira0225/csharp-skill-lab/compare/0510695550f1...STEP03SHA_SHORT)
+- コード：[Step 03 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/cab01d86249f612f52850190da4153e765eba2e5/project) ／ [Step 02 との差分](https://github.com/Nakahira0225/csharp-skill-lab/compare/0510695550f1...cab01d86249f)
 - 関連する読み物：[003 テスト名の付け方と境界値](../../readings/003-testing-names-and-boundaries.md)、[002 record と値の等価性](../../readings/002-modern-csharp-record-equality.md)（6章・7章）
 
 ## この回で分かること

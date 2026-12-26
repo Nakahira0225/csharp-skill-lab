@@ -8,7 +8,8 @@
 - 次の読み物：004（実務品質）例外設計と Result 型
 - 次のステップ：Step 04 状態遷移：仮予約→確定→キャンセル、キャンセル期限（Step 03 の `Reschedule` を状態でどう制限するかも決める。キャンセル期限の判定には「現在時刻」が要るので、Step 07 の TimeProvider までは引数で `DateTimeOffset now` を渡す形を検討）
 - 最初に確認すること：直近の GitHub Actions の結果（`gh api repos/Nakahira0225/csharp-skill-lab/actions/runs?per_page=5`）
-- タグ：この環境ではタグの push が拒否される（第1〜3週とも）。差分リンクは SHA で `compare/<Step 03 の短い SHA>...<step-04 の SHA>` とする。念のため `git push origin step-01` を1回だけ試す
+- CI の注意：第3週の CI で「Node.js 20 is deprecated（actions/checkout@v4, actions/setup-dotnet@v4）」の警告が出た（失敗ではない）。第4週に actions/checkout@v5・actions/setup-dotnet@v5 へ上げ、通ることを確認する（理由を短く PROGRESS に残す）
+- タグ：この環境ではタグの push が拒否される（第1〜3週とも）。差分リンクは SHA で `compare/cab01d86249f...<step-04 の SHA>` とする。念のため `git push origin step-01` を1回だけ試す
 
 ## 記録
 
@@ -16,7 +17,7 @@
 |---|---|---|---|---|---|
 | 1 | 2026-12-12 | [001 レイヤードからクリーン/オニオン/ヘキサゴナルへ](readings/001-architecture-dependency-direction.md) | [01 ソリューションの骨組みと TimeSlot](project/steps/step01.md)（コミット `08d165eeb42f`） | Domain / Application / ConsoleApp はビルド・実行成功。テストは NuGet に接続できず xUnit を復元できないため、xUnit 互換の簡易ランナーで同じテストコードを実行（14ケース成功）。**dotnet test はローカル未実行** | 成功（windows-latest、14/14 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/48907850813) |
 | 2 | 2026-12-19 | [002 record と値の等価性を使いこなす](readings/002-modern-csharp-record-equality.md) | [02 予約ルール：2時間まで・営業時間内](project/steps/step02.md)（コミット `0510695550f1`） | Domain / ConsoleApp はビルド・実行成功。テストは前週と同じ xUnit 互換の簡易ランナーで実行（34ケース成功）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、34/34 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/50419951269) |
-| 3 | 2026-12-26 | [003 テスト名の付け方と境界値](readings/003-testing-names-and-boundaries.md) | [03 エンティティ：Room と Reservation](project/steps/step03.md)（コミット `STEP03SHA_SHORT`） | Domain / ConsoleApp はビルド・実行成功。テストは xUnit 互換の簡易ランナーで実行（70ケース成功、うち36ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | CI_RESULT |
+| 3 | 2026-12-26 | [003 テスト名の付け方と境界値](readings/003-testing-names-and-boundaries.md) | [03 エンティティ：Room と Reservation](project/steps/step03.md)（コミット `cab01d86249f`） | Domain / ConsoleApp はビルド・実行成功。テストは xUnit 互換の簡易ランナーで実行（70ケース成功、うち36ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、70/70 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/51872687208) |
 
 ## 作業メモ（次回の自分向け）
 
@@ -41,4 +42,4 @@
 |---|---|---|
 | 01 | `08d165eeb42f071278a45148787b217ee995cc9c` | 未 push（環境の制限） |
 | 02 | `0510695550f188afbd99f3a0d9d86572642e9a2b` | 未 push（環境の制限） |
-| 03 | `STEP03SHA_FULL` | 未 push（環境の制限） |
+| 03 | `cab01d86249f612f52850190da4153e765eba2e5` | 未 push（環境の制限） |
