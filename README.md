@@ -54,6 +54,7 @@ dotnet run --project src/MeetingRooms.ConsoleApp
 | 001 | アーキテクチャ | [レイヤードからクリーン/オニオン/ヘキサゴナルへ](readings/001-architecture-dependency-direction.md) | 25〜35分 |
 | 002 | モダンC# | [record と値の等価性を使いこなす](readings/002-modern-csharp-record-equality.md) | 25〜35分 |
 | 003 | テスト設計・TDD | [テスト名の付け方と境界値](readings/003-testing-names-and-boundaries.md) | 25〜35分 |
+| 004 | 実務品質 | [例外設計と Result 型](readings/004-quality-exceptions-and-result.md) | 25〜35分 |
 
 ### 成長型ステップ
 
@@ -62,6 +63,7 @@ dotnet run --project src/MeetingRooms.ConsoleApp
 | 01 | 1 アーキテクチャの土台 | [ソリューションの骨組みと TimeSlot 値オブジェクト](project/steps/step01.md) | 30〜45分 |
 | 02 | 1 アーキテクチャの土台 | [予約ルール：2時間まで・営業時間内](project/steps/step02.md) | 30〜45分 |
 | 03 | 1 アーキテクチャの土台 | [エンティティ：Room と Reservation](project/steps/step03.md) | 30〜45分 |
+| 04 | 1 アーキテクチャの土台 | [状態遷移：仮予約→確定→キャンセル、キャンセル期限](project/steps/step04.md) | 30〜45分 |
 
 ## 技術スタック
 

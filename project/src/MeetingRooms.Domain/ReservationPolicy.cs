@@ -1,7 +1,7 @@
 namespace MeetingRooms.Domain;
 
 /// <summary>
-/// 予約の時間帯に関するルール（利用時間の上限・営業時間）をまとめたポリシー。
+/// 予約に関する会社の方針（利用時間の上限・営業時間・キャンセル期限）をまとめたポリシー。
 /// </summary>
 /// <remarks>
 /// - TimeSlot は「時間帯」という汎用の概念なので、会社ごとに変わりうるルールは持たせず、ここに分ける。
@@ -10,13 +10,15 @@ namespace MeetingRooms.Domain;
 /// </remarks>
 public sealed class ReservationPolicy
 {
-    public ReservationPolicy(TimeSpan maxDuration, BusinessHours businessHours)
+    public ReservationPolicy(TimeSpan maxDuration, BusinessHours businessHours, TimeSpan cancellationLeadTime)
     {
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(maxDuration, TimeSpan.Zero);
         ArgumentNullException.ThrowIfNull(businessHours);
+        ArgumentOutOfRangeException.ThrowIfLessThan(cancellationLeadTime, TimeSpan.Zero);
 
         MaxDuration = maxDuration;
         BusinessHours = businessHours;
+        CancellationLeadTime = cancellationLeadTime;
     }
 
     /// <summary>1回の予約で使える最大の時間（この長さちょうどは許可）。</summary>
@@ -24,6 +26,12 @@ public sealed class ReservationPolicy
 
     /// <summary>予約できる営業時間。</summary>
     public BusinessHours BusinessHours { get; }
+
+    /// <summary>
+    /// 確定済みの予約を、開始のどれだけ前までキャンセルできるか（0 なら開始時刻ちょうどまで）。
+    /// </summary>
+    /// <remarks>仮予約には適用しない（仮予約は開始時刻までキャンセルできる）。状態による違いは Reservation が判断する。</remarks>
+    public TimeSpan CancellationLeadTime { get; }
 
     /// <summary>
     /// 時間帯がルールを満たしているかを調べ、違反をすべて返す。違反がなければ空の一覧。

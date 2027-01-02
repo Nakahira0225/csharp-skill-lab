@@ -11,7 +11,7 @@ public class ReservationPolicyTests
 
     private static readonly BusinessHours NineToSix = new(new TimeOnly(9, 0), new TimeOnly(18, 0), Jst);
 
-    private static readonly ReservationPolicy Policy = new(TimeSpan.FromHours(2), NineToSix);
+    private static readonly ReservationPolicy Policy = new(TimeSpan.FromHours(2), NineToSix, TimeSpan.FromHours(1));
 
     /// <summary>2026-12-14（日本時間）の「時:分」から時刻を作る。day を変えると別の日になる。</summary>
     private static DateTimeOffset At(int hour, int minute = 0, int day = 14) =>
@@ -125,7 +125,22 @@ public class ReservationPolicyTests
     public void 上限が0以下のポリシーは作れない(int minutes)
     {
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => new ReservationPolicy(TimeSpan.FromMinutes(minutes), NineToSix));
+            () => new ReservationPolicy(TimeSpan.FromMinutes(minutes), NineToSix, TimeSpan.Zero));
+    }
+
+    [Fact]
+    public void キャンセル期限までの時間が負のポリシーは作れない()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => new ReservationPolicy(TimeSpan.FromHours(2), NineToSix, TimeSpan.FromTicks(-1)));
+    }
+
+    [Fact]
+    public void キャンセル期限までの時間は0でもよい()
+    {
+        var policy = new ReservationPolicy(TimeSpan.FromHours(2), NineToSix, TimeSpan.Zero);
+
+        Assert.Equal(TimeSpan.Zero, policy.CancellationLeadTime);
     }
 
     [Theory]

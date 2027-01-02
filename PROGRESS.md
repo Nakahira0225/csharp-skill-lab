@@ -4,12 +4,11 @@
 
 ## 次回やること
 
-- **次の週番号：第4週（2027-01-02）**
-- 次の読み物：004（実務品質）例外設計と Result 型
-- 次のステップ：Step 04 状態遷移：仮予約→確定→キャンセル、キャンセル期限（Step 03 の `Reschedule` を状態でどう制限するかも決める。キャンセル期限の判定には「現在時刻」が要るので、Step 07 の TimeProvider までは引数で `DateTimeOffset now` を渡す形を検討）
-- 最初に確認すること：直近の GitHub Actions の結果（`gh api repos/Nakahira0225/csharp-skill-lab/actions/runs?per_page=5`）
-- CI の注意：第3週の CI で「Node.js 20 is deprecated（actions/checkout@v4, actions/setup-dotnet@v4）」の警告が出た（失敗ではない）。第4週に actions/checkout@v5・actions/setup-dotnet@v5 へ上げ、通ることを確認する（理由を短く PROGRESS に残す）
-- タグ：この環境ではタグの push が拒否される（第1〜3週とも）。差分リンクは SHA で `compare/cab01d86249f...<step-04 の SHA>` とする。念のため `git push origin step-01` を1回だけ試す
+- **次の週番号：第5週（2027-01-09）**
+- 次の読み物：005（クラウド（概念））IaaS / PaaS / サーバーレス（Azure と AWS の対応）。クラウド実務経験なしの前提で書く。アカウント不要
+- 次のステップ：Step 05 集約の境界：部屋ごとの重なり禁止をどこで守るか。キャンセル済みの予約は重なり判定から外す（Step 04 の状態とつなげる）。候補：部屋ごとの「予約台帳」集約／ドメインサービス＋リポジトリでの検査／DB の制約、の比較。第6週の読み物（集約の境界と整合性）の前振りになるよう、理屈は深掘りしすぎない
+- 最初に確認すること：直近の GitHub Actions の結果（`gh api repos/Nakahira0225/csharp-skill-lab/actions/runs?per_page=5`）。第4週で actions を v5 に上げたので、Node.js 20 の警告が消えたかも見る
+- タグ：この環境ではタグの push が拒否される（第1〜4週とも）。差分リンクは SHA で `compare/<step-04 の SHA 12桁>...<step-05 の SHA>` とする。念のため1回だけ試す
 
 ## 記録
 
@@ -18,6 +17,7 @@
 | 1 | 2026-12-12 | [001 レイヤードからクリーン/オニオン/ヘキサゴナルへ](readings/001-architecture-dependency-direction.md) | [01 ソリューションの骨組みと TimeSlot](project/steps/step01.md)（コミット `08d165eeb42f`） | Domain / Application / ConsoleApp はビルド・実行成功。テストは NuGet に接続できず xUnit を復元できないため、xUnit 互換の簡易ランナーで同じテストコードを実行（14ケース成功）。**dotnet test はローカル未実行** | 成功（windows-latest、14/14 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/48907850813) |
 | 2 | 2026-12-19 | [002 record と値の等価性を使いこなす](readings/002-modern-csharp-record-equality.md) | [02 予約ルール：2時間まで・営業時間内](project/steps/step02.md)（コミット `0510695550f1`） | Domain / ConsoleApp はビルド・実行成功。テストは前週と同じ xUnit 互換の簡易ランナーで実行（34ケース成功）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、34/34 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/50419951269) |
 | 3 | 2026-12-26 | [003 テスト名の付け方と境界値](readings/003-testing-names-and-boundaries.md) | [03 エンティティ：Room と Reservation](project/steps/step03.md)（コミット `cab01d86249f`） | Domain / ConsoleApp はビルド・実行成功。テストは xUnit 互換の簡易ランナーで実行（70ケース成功、うち36ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、70/70 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/51872687208) |
+| 4 | 2027-01-02 | [004 例外設計と Result 型](readings/004-quality-exceptions-and-result.md) | [04 状態遷移：仮予約→確定→キャンセル、キャンセル期限](project/steps/step04.md) | Domain / ConsoleApp はビルド・実行成功（SDK 10.0.116）。テストは xUnit 互換の簡易ランナーで実行（95ケース成功、うち25ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | 確認待ち |
 
 ## 作業メモ（次回の自分向け）
 
@@ -33,7 +33,12 @@
 - 簡易ランナーでは xunit.analyzers が動かないので、CI で初めて出る警告（＝TreatWarningsAsErrors でエラー）に注意。`[InlineData(null)]` は nullable 警告の恐れがあるので避け、null は別の `[Fact]` にしている。`Assert.True(x == null)` のようなリテラル比較も避ける。
 - テストの共通データは `tests/MeetingRooms.Domain.Tests/TestData.cs`（Jst、Policy、At、RoomIdOf、ReservationIdOf）。`using static` で使う。既存の `ReservationPolicyTests` は独自のヘルパーを持ったまま（必要なら後で寄せる）。
 - Step 03 の設計メモ：エンティティは `Entity<TId>`（ID 等価、`==` も ID）。ID は `readonly record struct RoomId/ReservationId`（Guid.Empty 拒否、`New()` は Guid v7）。`Reservation` は private コンストラクター＋`Validate`（違反一覧）＋`Create`（違反なら `ReservationRuleException`）。DB からの復元経路は段階3で別に作る（ルールを当て直さない）と解説で予告済み。件名は50文字（string.Length）、部屋名は30文字。
-- Issue：第3週の時点では0件。
+- Issue：第4週の時点では0件。
+- Step 04 の設計メモ：状態は `ReservationStatus`（Tentative / Confirmed / Cancelled）、setter は private。遷移は Confirm（仮予約のみ・`now < Start`）と Cancel。キャンセル期限は仮予約＝開始時刻、確定＝開始 − `ReservationPolicy.CancellationLeadTime`（テストとConsoleは1時間）、キャンセル済み＝null。**期限ちょうどはキャンセル可**（`now > deadline` で不可）、**開始ちょうどは確定不可**。Reschedule は仮予約だけ（確定後は取り直し）。各操作は `CheckXxx`（違反一覧）＋`Xxx`（違反なら `ReservationRuleException`）の2段構え。状態で弾いたときは時間帯ルールを調べない。「今」は引数 `DateTimeOffset now`。Step 07 で Result 型と TimeProvider を検討すると解説・読み物004で予告済み。
+- `ReservationPolicy` のコンストラクターは3引数（maxDuration, businessHours, cancellationLeadTime）になった。
+- 表示名は C# 14 の拡張メンバー（`extension(ReservationStatus status) { public string DisplayName => ... }`）。SDK 10.0.116 でビルドできた。
+- 簡易ランナーに `Assert.Null` を追加した（`CancellationDeadline` が `DateTimeOffset?`）。`Assert.Equal` で `DateTimeOffset` と `DateTimeOffset?` を比べるときは、オーバーロードのあいまいさを避けて `Assert.Equal<DateTimeOffset?>(...)` と型を明示している。InlineData の enum 値は、簡易ランナーでは int で渡ってくることがあるので `Enum.ToObject` で変換している。
+- CI：第4週に `actions/checkout@v5`・`actions/setup-dotnet@v5` へ更新（Node.js 20 非推奨の警告への対応。v5 は Node.js 24 で動く）。
 - **タグの push がこの環境では拒否される**（`git push origin step-01` が HTTP 403、GitHub API での ref 作成も不可）。main への push は通る。ローカルにはタグ `step-01` を作成済みだが、コンテナは毎回作り直されるので次回は残っていない。次回は `git tag step-01 08d165eeb42f` で作り直してから push を再試行する。
 
 ## ステップとコミットの対応
@@ -43,3 +48,4 @@
 | 01 | `08d165eeb42f071278a45148787b217ee995cc9c` | 未 push（環境の制限） |
 | 02 | `0510695550f188afbd99f3a0d9d86572642e9a2b` | 未 push（環境の制限） |
 | 03 | `cab01d86249f612f52850190da4153e765eba2e5` | 未 push（環境の制限） |
+| 04 | （このコミット） | 未 push（環境の制限） |

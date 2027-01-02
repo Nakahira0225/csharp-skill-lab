@@ -38,3 +38,23 @@ public sealed record TitleTooLong(int Length, int Limit) : ReservationRuleViolat
 {
     public override string Message => $"件名は{Limit}文字までです（指定：{Length}文字）。";
 }
+
+/// <summary>今の状態ではその操作ができない（例：キャンセル済みの予約を確定しようとした）。</summary>
+public sealed record NotAllowedInStatus(ReservationStatus Current, ReservationOperation Operation)
+    : ReservationRuleViolation
+{
+    public override string Message =>
+        $"状態が「{Current.DisplayName}」の予約に「{Operation.DisplayName}」はできません。";
+}
+
+/// <summary>キャンセル期限を過ぎている。</summary>
+public sealed record CancellationDeadlinePassed(DateTimeOffset Deadline) : ReservationRuleViolation
+{
+    public override string Message => $"キャンセル期限（{Deadline:yyyy-MM-dd HH:mm}）を過ぎています。";
+}
+
+/// <summary>開始時刻を過ぎているので確定できない。</summary>
+public sealed record ReservationAlreadyStarted(DateTimeOffset Start) : ReservationRuleViolation
+{
+    public override string Message => $"開始時刻（{Start:yyyy-MM-dd HH:mm}）以降は確定できません。";
+}
