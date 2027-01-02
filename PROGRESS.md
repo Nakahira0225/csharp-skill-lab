@@ -8,7 +8,7 @@
 - 次の読み物：005（クラウド（概念））IaaS / PaaS / サーバーレス（Azure と AWS の対応）。クラウド実務経験なしの前提で書く。アカウント不要
 - 次のステップ：Step 05 集約の境界：部屋ごとの重なり禁止をどこで守るか。キャンセル済みの予約は重なり判定から外す（Step 04 の状態とつなげる）。候補：部屋ごとの「予約台帳」集約／ドメインサービス＋リポジトリでの検査／DB の制約、の比較。第6週の読み物（集約の境界と整合性）の前振りになるよう、理屈は深掘りしすぎない
 - 最初に確認すること：直近の GitHub Actions の結果（`gh api repos/Nakahira0225/csharp-skill-lab/actions/runs?per_page=5`）。第4週で actions を v5 に上げたので、Node.js 20 の警告が消えたかも見る
-- タグ：この環境ではタグの push が拒否される（第1〜4週とも）。差分リンクは SHA で `compare/<step-04 の SHA 12桁>...<step-05 の SHA>` とする。念のため1回だけ試す
+- タグ：この環境ではタグの push が拒否される（第1〜4週とも）。差分リンクは SHA で `compare/80ba34cfced2...<step-05 の SHA>` とする。念のため1回だけ試す
 
 ## 記録
 
@@ -17,7 +17,7 @@
 | 1 | 2026-12-12 | [001 レイヤードからクリーン/オニオン/ヘキサゴナルへ](readings/001-architecture-dependency-direction.md) | [01 ソリューションの骨組みと TimeSlot](project/steps/step01.md)（コミット `08d165eeb42f`） | Domain / Application / ConsoleApp はビルド・実行成功。テストは NuGet に接続できず xUnit を復元できないため、xUnit 互換の簡易ランナーで同じテストコードを実行（14ケース成功）。**dotnet test はローカル未実行** | 成功（windows-latest、14/14 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/48907850813) |
 | 2 | 2026-12-19 | [002 record と値の等価性を使いこなす](readings/002-modern-csharp-record-equality.md) | [02 予約ルール：2時間まで・営業時間内](project/steps/step02.md)（コミット `0510695550f1`） | Domain / ConsoleApp はビルド・実行成功。テストは前週と同じ xUnit 互換の簡易ランナーで実行（34ケース成功）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、34/34 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/50419951269) |
 | 3 | 2026-12-26 | [003 テスト名の付け方と境界値](readings/003-testing-names-and-boundaries.md) | [03 エンティティ：Room と Reservation](project/steps/step03.md)（コミット `cab01d86249f`） | Domain / ConsoleApp はビルド・実行成功。テストは xUnit 互換の簡易ランナーで実行（70ケース成功、うち36ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、70/70 合格）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/51872687208) |
-| 4 | 2027-01-02 | [004 例外設計と Result 型](readings/004-quality-exceptions-and-result.md) | [04 状態遷移：仮予約→確定→キャンセル、キャンセル期限](project/steps/step04.md) | Domain / ConsoleApp はビルド・実行成功（SDK 10.0.116）。テストは xUnit 互換の簡易ランナーで実行（95ケース成功、うち25ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | 確認待ち |
+| 4 | 2027-01-02 | [004 例外設計と Result 型](readings/004-quality-exceptions-and-result.md) | [04 状態遷移：仮予約→確定→キャンセル、キャンセル期限](project/steps/step04.md)（コミット `80ba34cfced2`） | Domain / ConsoleApp はビルド・実行成功（SDK 10.0.116）。テストは xUnit 互換の簡易ランナーで実行（95ケース成功、うち25ケースが今回追加）。**dotnet test はローカル未実行**（NuGet 不可） | 成功（windows-latest、95/95 合格。actions v5 で Node.js 20 の警告は出なくなった）[run](https://github.com/Nakahira0225/csharp-skill-lab/actions/runs/53224651330) |
 
 ## 作業メモ（次回の自分向け）
 
@@ -48,4 +48,4 @@
 | 01 | `08d165eeb42f071278a45148787b217ee995cc9c` | 未 push（環境の制限） |
 | 02 | `0510695550f188afbd99f3a0d9d86572642e9a2b` | 未 push（環境の制限） |
 | 03 | `cab01d86249f612f52850190da4153e765eba2e5` | 未 push（環境の制限） |
-| 04 | （このコミット） | 未 push（環境の制限） |
+| 04 | `80ba34cfced200b2a4fb1197e04f24abeb0adaff` | 未 push（環境の制限） |

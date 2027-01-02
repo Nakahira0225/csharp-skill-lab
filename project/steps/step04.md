@@ -2,7 +2,7 @@
 
 - 段階1 アーキテクチャの土台（第4週 / 2027-01-02）
 - 所要時間の目安：**30〜45分**（読むだけなら20分）
-- コード：[Step 04 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/main/project) ／ [Step 03 との差分](https://github.com/Nakahira0225/csharp-skill-lab/compare/cab01d86249f...main)
+- コード：[Step 04 時点のソースコード](https://github.com/Nakahira0225/csharp-skill-lab/tree/80ba34cfced200b2a4fb1197e04f24abeb0adaff/project) ／ [Step 03 との差分](https://github.com/Nakahira0225/csharp-skill-lab/compare/cab01d86249f...80ba34cfced2)
 - 関連する読み物：[004 例外設計と Result 型](../../readings/004-quality-exceptions-and-result.md)、[003 テスト名の付け方と境界値](../../readings/003-testing-names-and-boundaries.md)（2章・5章・6章）
 
 ## この回で分かること
